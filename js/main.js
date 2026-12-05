@@ -295,7 +295,7 @@ function renderReservationConfirmationModal() {
             <span class="field__error">Tarkista puhelinnumero (esim. 040 123 4567).</span>
           </div>
           <div class="field">
-            <label class="checkbox-field"><input type="checkbox" id="reservation-terms" name="terms" required/> <span>Ymmärrän, että varaus ei sido minua ostamaan tuotetta. Voin perua varauksen milloin tahansa veloituksetta. *</span></label>
+            <label class="checkbox-field"><input type="checkbox" id="reservation-terms" name="terms" required/> <span>Ymmärrän, että varaus ei sido minua ostamaan tuotetta. Voin perua varauksen milloin tahansa veloituksetta. (<a href="varausehdot.html" target="_blank">Varausehdot</a>) *</span></label>
             <span class="field__error">Hyväksy tämä ennen varauksen lähettämistä.</span>
           </div>
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none;"/>
