@@ -8,7 +8,7 @@ export const stores = [
     id: "kiuruvesi",
     name: "Kiuruvesi",
     address: "Torikatu 5, 74700 Kiuruvesi",
-    phone: "017 123 4560",
+    phone: "+358 45 6462676",
     hours: {
       Maanantai: "9–14",
       Tiistai: "9–14",

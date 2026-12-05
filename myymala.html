@@ -65,7 +65,7 @@
       <div>
         <h2 style="margin-bottom:8px;">${store.name}</h2>
         <p style="margin-bottom:4px;">${store.address}</p>
-        <p style="margin-bottom:16px;">${store.phone}</p>
+        <p style="margin-bottom:16px;"><a href="tel:${store.phone.replace(/\s/g, "")}">${store.phone}</a></p>
         <table class="store-card__hours">
           ${Object.entries(store.hours)
             .map(([day, hours]) => `<tr><th style="text-align:left;color:var(--color-text-muted);font-weight:500;">${day}${day === today ? " (tänään)" : ""}</th><td>${hours}</td></tr>`)
