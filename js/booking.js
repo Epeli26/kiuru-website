@@ -7,7 +7,7 @@
 import { icons, trapFocus } from "./utils.js";
 import { stores } from "../data/stores.js";
 
-const TOPICS = ["Kihlasormus", "Lahjaneuvonta", "Korjaus"];
+const TOPICS = ["Kihlasormus", "Lahjaneuvonta"];
 const TIME_SLOTS = ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"];
 
 let modalEl = null;

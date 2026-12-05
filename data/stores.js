@@ -19,7 +19,7 @@ export const stores = [
       Sunnuntai: "Suljettu",
     },
     mapQuery: "Torikatu 5, Kiuruvesi, Suomi",
-    services: ["Korjauspalvelu", "Pariston vaihto", "Sormuksen koon muutos"],
+    services: ["Sormuksen koon muutos"],
   },
 ];
 

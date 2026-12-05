@@ -56,8 +56,6 @@ function footerMarkup() {
         <div class="footer-links__col">
           <h3>Palvelut</h3>
           <ul>
-            <li><a href="myymala.html#palvelut">Korjauspalvelu</a></li>
-            <li><a href="myymala.html#palvelut">Pariston vaihto</a></li>
             <li><a href="ostamme-kultaa.html">Ostamme kultaa</a></li>
             <li><a href="ukk.html#lahjakortit">Lahjakortit</a></li>
           </ul>
