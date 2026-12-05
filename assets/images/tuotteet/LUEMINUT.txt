@@ -1,0 +1,20 @@
+TUOTEKUVAT
+==========
+
+Lisää tuotekuvat tähän kansioon.
+
+Nimeäminen (suositus):
+  - pienet kirjaimet, ei välilyöntejä eikä ääkkösiä
+  - tuotteen id + metalli + järjestysnumero, esim.
+      hopeasormus-lehti-hopea-925-1.jpg
+      hopeasormus-lehti-hopea-925-2.jpg
+  - muodot: .jpg, .png tai .webp
+  - koko: noin 1200 x 1200 px riittää hyvin
+
+Kuvan liittäminen tuotteeseen (data/products.js):
+  images: {
+    "hopea-925": [
+      "assets/images/tuotteet/hopeasormus-lehti-hopea-925-1.jpg",
+      "assets/images/tuotteet/hopeasormus-lehti-hopea-925-2.jpg"
+    ]
+  },

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kiuru Home &amp; Jewelry – Koruja ja lahjoja jokaiseen hetkeen</title>
+<meta name="description" content="Kiuru Home & Jewelry myy sormuksia, korvakoruja, kaulakoruja, kelloja ja hopealahjoja. Tyylikkäät korut arkeen ja juhlaan, verkossa ja myymälässä."/>
+<meta property="og:title" content="Kiuru Home & Jewelry"/>
+<meta property="og:description" content="Lahjat, jotka muistetaan – koruja ja sisustusta jokaiseen hetkeen."/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=80"/>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1600&q=80"/>
+<link rel="stylesheet" href="css/tokens.css"/>
+<link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/components.css"/>
+<link rel="stylesheet" href="css/pages.css"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "JewelryStore",
+  "name": "Kiuru Home & Jewelry",
+  "image": "assets/logo.svg",
+  "telephone": "017 123 4560",
+  "address": { "@type": "PostalAddress", "streetAddress": "Torikatu 5", "postalCode": "74700", "addressLocality": "Kiuruvesi", "addressCountry": "FI" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Etusivu", "item": "index.html" }
+  ]
+}
+</script>
+</head>
+<body data-page="home">
+<main id="main-content">
+
+  <!-- 1. Hero -->
+  <section class="hero" style="min-height:85vh;background-image:url('https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1600&q=80');">
+    <div class="hero__content">
+      <span class="eyebrow" style="color:var(--color-gold-light);">Joulu 2026</span>
+      <h1 style="color:#fff;">Lahjat, jotka muistetaan</h1>
+      <p>Käsin valittuja koruja ja kodin lahjoja, jotka tuovat lämpöä jokaiseen juhlaan — vuosipäivästä jouluun.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="kauppa.html?kategoria=joulu">Varaa lahjat</a>
+        <a class="btn btn--secondary" style="border-color:#fff;color:#fff;" href="korut.html">Tutustu koruihin</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Kategoriakuvakkeet -->
+  <section class="section container" data-reveal>
+    <div class="category-scroller">
+      <a class="category-scroller__item" href="kauppa.html?kategoria=sormukset"><img src="https://images.unsplash.com/photo-1622398925373-3f91b1e275f5?w=300&q=80" alt="Sormukset" loading="lazy"/><span>Sormukset</span></a>
+      <a class="category-scroller__item" href="kauppa.html?kategoria=korvakorut"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=300&q=80" alt="Korvakorut" loading="lazy"/><span>Korvakorut</span></a>
+      <a class="category-scroller__item" href="kauppa.html?kategoria=kaulakorut"><img src="https://images.unsplash.com/photo-1633934542430-0905ccb5f050?w=300&q=80" alt="Kaulakorut" loading="lazy"/><span>Kaulakorut</span></a>
+      <a class="category-scroller__item" href="kauppa.html?kategoria=rannekorut"><img src="https://images.unsplash.com/photo-1633810543462-77c4a3b13f07?w=300&q=80" alt="Rannekorut" loading="lazy"/><span>Rannekorut</span></a>
+      <a class="category-scroller__item" href="kauppa.html?kategoria=kellot"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=300&q=80" alt="Kellot" loading="lazy"/><span>Kellot</span></a>
+      <a class="category-scroller__item" href="kauppa.html?kategoria=hopea"><img src="https://images.unsplash.com/photo-1619367300933-376d8c5cd5f9?w=300&q=80" alt="Hopea" loading="lazy"/><span>Hopea</span></a>
+      <a class="category-scroller__item" href="kauppa.html?kategoria=koti-ja-lahjat"><img src="https://images.unsplash.com/photo-1537948756265-406a522f1a45?w=300&q=80" alt="Koti ja lahjat" loading="lazy"/><span>Koti</span></a>
+    </div>
+  </section>
+
+  <!-- 3. Suosituimmat -->
+  <section class="section section--mist" data-reveal>
+    <div class="container">
+      <div class="carousel" data-carousel>
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="eyebrow">Suosituimmat</span>
+            <h2>Asiakkaidemme suosikit</h2>
+          </div>
+          <div class="carousel__arrows">
+            <button type="button" class="carousel__arrow" data-carousel-prev aria-label="Edellinen">‹</button>
+            <button type="button" class="carousel__arrow" data-carousel-next aria-label="Seuraava">›</button>
+          </div>
+        </div>
+        <div class="carousel__track" id="featured-track" data-carousel-track></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Kampanjakortit -->
+  <section class="section container" data-reveal>
+    <div class="campaign-grid">
+      <a class="campaign-card" href="kauppa.html?malli=sileae-vihkisormus">
+        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&q=80" alt="Vihkisormuksia esillä"/>
+        <div class="campaign-card__body"><h3>Kihla &amp; häät</h3><span class="text-link" style="color:#fff;">Katso valikoima <span class="text-link__arrow">→</span></span></div>
+      </a>
+      <a class="campaign-card" href="kauppa.html?tyyppi=ristiaislusikat">
+        <img src="https://images.unsplash.com/photo-1619367300933-376d8c5cd5f9?w=800&q=80" alt="Hopeinen ristiäislusikka"/>
+        <div class="campaign-card__body"><h3>Ristiäislahjat</h3><span class="text-link" style="color:#fff;">Katso valikoima <span class="text-link__arrow">→</span></span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. Lahjaideat tilaisuuden mukaan -->
+  <section class="section section--sand" data-reveal>
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Lahjaideat</span>
+          <h2>Lahjaideat tilaisuuden mukaan</h2>
+        </div>
+      </div>
+      <div class="occasion-tabs" id="occasion-tabs" role="tablist" aria-label="Valitse tilaisuus"></div>
+      <div class="product-grid" id="occasion-panel"></div>
+    </div>
+  </section>
+
+  <!-- 6. Tarina – TODO: Tarinamme-osio lisätään myöhemmin -->
+
+  <!-- 7. Arvostelut -->
+  <section class="section section--mist" data-reveal>
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Asiakkaamme kertovat</span>
+          <h2>Arvostelut</h2>
+        </div>
+      </div>
+      <div class="review-grid">
+        <div class="review-card">
+          <span class="product-card__rating" style="color:var(--color-gold);">★★★★★</span>
+          <p style="margin:12px 0 8px;">”Erinomainen palvelu ja kaunis koru — suosittelen lämpimästi!”</p>
+          <strong>Asiakas A.</strong>
+          <p class="review-card__comment-note">PLACEHOLDER – korvaa oikeilla arvosteluilla</p>
+        </div>
+        <div class="review-card">
+          <span class="product-card__rating" style="color:var(--color-gold);">★★★★★</span>
+          <p style="margin:12px 0 8px;">”Löysin täydellisen lahjan äidilleni. Kiitos avusta myymälässä!”</p>
+          <strong>Asiakas B.</strong>
+          <p class="review-card__comment-note">PLACEHOLDER – korvaa oikeilla arvosteluilla</p>
+        </div>
+        <div class="review-card">
+          <span class="product-card__rating" style="color:var(--color-gold);">★★★★☆</span>
+          <p style="margin:12px 0 8px;">”Nopeaa ja ystävällistä palvelua.”</p>
+          <strong>Asiakas C.</strong>
+          <p class="review-card__comment-note">PLACEHOLDER – korvaa oikeilla arvosteluilla</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Viimeksi katsotut -->
+  <section class="section container" data-reveal data-recently-viewed-section hidden>
+    <h2 style="margin-bottom:24px;">Viimeksi katsotut</h2>
+    <div class="product-grid" id="recently-viewed-track"></div>
+  </section>
+
+  <!-- 8. Jatka tutkimista -->
+  <section class="section section--sand" data-reveal>
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text"><h2>Jatka tutkimista</h2></div>
+      </div>
+      <div class="explore-grid">
+        <a class="explore-tile" href="myymala.html">
+          <img src="https://images.unsplash.com/photo-1631982690223-8aa4be0a2497?w=700&q=80" alt="Kiurun myymälä sisältä" loading="lazy"/>
+          <div class="explore-tile__body"><h3>Löydä myymälä</h3></div>
+        </a>
+        <a class="explore-tile" href="korukoulu.html">
+          <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700&q=80" alt="Korukoulun opasartikkeleita" loading="lazy"/>
+          <div class="explore-tile__body"><h3>Korukivioppaasi</h3></div>
+        </a>
+        <a class="explore-tile" href="ukk.html#maksutavat">
+          <img src="https://images.unsplash.com/photo-1537948756265-406a522f1a45?w=700&q=80" alt="Maksutapoja esittelevä kuva" loading="lazy"/>
+          <div class="explore-tile__body"><h3>Maksutavat</h3></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<div id="footer-placeholder"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

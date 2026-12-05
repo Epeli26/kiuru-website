@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Kiuru Home & Jewelry — Design tokens
+   Central source of truth for colors, typography, spacing, radii, shadows
+   and motion. All other stylesheets consume these custom properties.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colors ---------- */
+  --color-bg: #ffffff;
+  --color-mist: #f3f5f7;          /* light blue-grey section background */
+  --color-sand: #f4efe8;          /* warm alternate background */
+  --color-night: #17263c;         /* deep nordic night blue — brand color */
+  --color-night-80: #2c3d57;
+  --color-night-rgb: 23, 38, 60;
+  --color-gold: #b8935a;          /* accent: highlights, badges, hover links */
+  --color-gold-light: #e9dcc6;
+  --color-gold-rgb: 184, 147, 90;
+  --color-text: #1c1f24;
+  --color-text-muted: #5f6672;
+  --color-line: #e2e5ea;
+  --color-sale: #a8382b;
+  --color-success: #2f7a55;
+  --color-white: #ffffff;
+
+  /* ---------- Typography ---------- */
+  --font-heading: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+
+  --fs-h1: clamp(2.4rem, 5vw, 4.25rem);
+  --fs-h2: clamp(1.9rem, 3.4vw, 2.75rem);
+  --fs-h3: clamp(1.5rem, 2.4vw, 2rem);
+  --fs-h4: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.78125rem; /* 12.5px */
+
+  --lh-body: 1.6;
+  --lh-heading: 1.15;
+
+  --ls-eyebrow: 0.12em;
+
+  /* ---------- Spacing scale ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* ---------- Radii ---------- */
+  --radius-button: 2px;
+  --radius-card: 6px;
+  --radius-round: 50%;
+
+  /* ---------- Shadow ---------- */
+  --shadow-soft: 0 8px 24px rgba(23, 38, 60, 0.08);
+  --shadow-strong: 0 16px 40px rgba(23, 38, 60, 0.16);
+
+  /* ---------- Layout ---------- */
+  --content-max: 1320px;
+
+  /* ---------- Motion ---------- */
+  --ease-default: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 250ms;
+  --duration-slow: 350ms;
+
+  /* ---------- Z-index scale ---------- */
+  --z-header: 100;
+  --z-megamenu: 110;
+  --z-minicart: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-slow: 0ms;
+  }
+}

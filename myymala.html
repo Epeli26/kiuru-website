@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Myymälä – Kiuruvesi | Kiuru Home &amp; Jewelry</title>
+<meta name="description" content="Löydä Kiurun myymälä Kiuruvedellä, aukioloajat, yhteystiedot ja palvelut: korjauspalvelu, pariston vaihto ja sormuksen koon muutos."/>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/tokens.css"/>
+<link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/components.css"/>
+<link rel="stylesheet" href="css/pages.css"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Etusivu", "item": "index.html" },
+    { "@type": "ListItem", "position": 2, "name": "Myymälät", "item": "myymala.html" }
+  ]
+}
+</script>
+</head>
+<body data-page="myymala">
+<main id="main-content">
+  <div class="page-hero">
+    <div class="container">
+      <ul class="breadcrumb" style="justify-content:center;">
+        <li><a href="index.html">Etusivu</a></li>
+        <li aria-current="page">Myymälät</li>
+      </ul>
+      <h1>Myymälämme</h1>
+      <p>Tervetuloa käymään — autamme mielellämme korujen valinnassa ja korjauksissa.</p>
+    </div>
+  </div>
+
+  <section class="section container" data-reveal>
+    <div id="store-cards" style="display:flex;flex-direction:column;gap:32px;"></div>
+  </section>
+
+  <section class="section section--mist" id="palvelut" data-reveal>
+    <div class="container">
+      <div class="section-head"><div class="section-head__text"><span class="eyebrow">Palvelumme</span><h2>Palvelut myymälässä</h2></div></div>
+      <div class="shopby-grid shopby-grid--4col">
+        <div class="guide-card"><h3 style="font-size:1.1rem;margin-bottom:8px;">Korjauspalvelu</h3><p style="color:var(--color-text-muted);font-size:0.9rem;">Korjaamme lukot, kivet ja ketjut ammattitaidolla.</p></div>
+        <div class="guide-card"><h3 style="font-size:1.1rem;margin-bottom:8px;">Pariston vaihto</h3><p style="color:var(--color-text-muted);font-size:0.9rem;">Vaihdamme rannekellon pariston odottaessasi.</p></div>
+        <div class="guide-card"><h3 style="font-size:1.1rem;margin-bottom:8px;">Sormuksen koon muutos</h3><p style="color:var(--color-text-muted);font-size:0.9rem;">Suurennamme tai pienennämme sormuksesi oikeaan kokoon.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footer-placeholder"></div>
+<script type="module">
+  import { stores, getTodayName } from "./data/stores.js";
+  import { icons } from "./js/utils.js";
+
+  const container = document.getElementById("store-cards");
+  const today = getTodayName();
+
+  container.innerHTML = stores
+    .map(
+      (store) => `
+    <article class="store-card" id="myymala-${store.id}">
+      <div>
+        <h2 style="margin-bottom:8px;">${store.name}</h2>
+        <p style="margin-bottom:4px;">${store.address}</p>
+        <p style="margin-bottom:16px;">${store.phone}</p>
+        <table class="store-card__hours">
+          ${Object.entries(store.hours)
+            .map(([day, hours]) => `<tr><th style="text-align:left;color:var(--color-text-muted);font-weight:500;">${day}${day === today ? " (tänään)" : ""}</th><td>${hours}</td></tr>`)
+            .join("")}
+        </table>
+        <div style="display:flex;gap:16px;margin-top:16px;flex-wrap:wrap;">
+          <a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store.mapQuery)}">Reittiohjeet ${icons.arrowRight}</a>
+          <button type="button" class="btn btn--primary btn--small" data-open-booking>Varaa aika</button>
+        </div>
+        <p style="margin-top:16px;font-size:0.85rem;color:var(--color-text-muted);">Palvelut: ${store.services.join(", ")}</p>
+      </div>
+      <div class="store-card__map" role="img" aria-label="Kartta: ${store.address}">${icons.pin} ${store.name}</div>
+    </article>`
+    )
+    .join("");
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

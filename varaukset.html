@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Varaukset | Kiuru Home &amp; Jewelry</title>
+<meta name="description" content="Tarkista varaamasi tuotteet ja vahvista varaus noudettavaksi Kiuruveden myymälästä."/>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/tokens.css"/>
+<link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/components.css"/>
+<link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body data-page="reservations">
+<main id="main-content">
+  <div class="container section">
+    <ul class="breadcrumb">
+      <li><a href="index.html">Etusivu</a></li>
+      <li aria-current="page">Varaukset</li>
+    </ul>
+    <h1 style="margin-bottom:8px;">Varaukseni</h1>
+    <p style="color:var(--color-text-muted);margin-bottom:32px;max-width:640px;">Tarkista varaamasi tuotteet. Vahvistettuasi varauksen ilmoitamme sinulle, kun tuotteet ovat noudettavissa — maksu tapahtuu vasta myymälässä noudon yhteydessä.</p>
+
+    <div id="reservation-page-empty" class="cart-empty" hidden>
+      <p>Et ole vielä varannut tuotteita.</p>
+      <a class="btn btn--primary" href="kauppa.html" style="margin-top:16px;">Selaa tuotteita</a>
+    </div>
+
+    <div id="reservation-page-grid" style="display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:start;" class="cart-page-grid">
+      <div id="reservation-page-lines"></div>
+      <div id="reservation-page-summary" style="border:1px solid var(--color-line);border-radius:6px;padding:24px;"></div>
+    </div>
+  </div>
+
+  <section class="section section--mist" data-reveal>
+    <div class="container">
+      <h2 style="margin-bottom:24px;">Sopii yhteen</h2>
+      <div class="product-grid" id="reservation-suggestions"></div>
+    </div>
+  </section>
+</main>
+<div id="footer-placeholder"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

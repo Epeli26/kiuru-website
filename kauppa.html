@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kauppa – Kaikki korut ja lahjat | Kiuru Home &amp; Jewelry</title>
+<meta name="description" content="Selaa koko Kiurun valikoimaa ja suodata tuotteita kategorian, metallin, korukiven, hinnan ja tilaisuuden mukaan."/>
+<meta property="og:title" content="Kauppa | Kiuru Home & Jewelry"/>
+<meta property="og:description" content="Selaa koko Kiurun koru- ja lahjavalikoimaa."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/tokens.css"/>
+<link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/components.css"/>
+<link rel="stylesheet" href="css/pages.css"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Etusivu", "item": "index.html" },
+    { "@type": "ListItem", "position": 2, "name": "Korut", "item": "korut.html" },
+    { "@type": "ListItem", "position": 3, "name": "Kauppa", "item": "kauppa.html" }
+  ]
+}
+</script>
+</head>
+<body data-page="shop">
+<main id="main-content">
+  <div class="shop-hero">
+    <div class="container">
+      <ul class="breadcrumb">
+        <li><a href="index.html">Etusivu</a></li>
+        <li><a href="korut.html">Korut</a></li>
+        <li aria-current="page">Kauppa</li>
+      </ul>
+      <h1>Kaikki korut ja lahjat</h1>
+      <p style="color:var(--color-text-muted);margin-top:8px;">Selaa koko valikoimaamme ja suodata tuotteita mieltymystesi mukaan.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="shop-layout">
+      <aside id="shop-filters" aria-label="Suodattimet"></aside>
+
+      <div>
+        <div class="shop-toolbar">
+          <div>
+            <span id="shop-result-count" style="font-weight:600;"></span>
+            <div class="shop-chips" id="shop-chips"></div>
+          </div>
+          <div class="shop-toolbar__right">
+            <label for="shop-sort" class="visually-hidden">Lajittele</label>
+            <select id="shop-sort">
+              <option value="suositellut">Suositellut</option>
+              <option value="uusimmat">Uusimmat</option>
+              <option value="hinta-nouseva">Hinta nouseva</option>
+              <option value="hinta-laskeva">Hinta laskeva</option>
+              <option value="arvostetuimmat">Arvostetuimmat</option>
+            </select>
+            <div class="column-toggle" role="group" aria-label="Ruudukon tiheys">
+              <button type="button" data-columns-btn="2">2</button>
+              <button type="button" data-columns-btn="3">3</button>
+              <button type="button" data-columns-btn="4">4</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-grid" id="shop-grid" data-columns="3"></div>
+
+        <div class="shop-empty" id="shop-empty" hidden>
+          <p>Hakuehtoja vastaavia tuotteita ei löytynyt.</p>
+          <button type="button" class="btn btn--secondary" id="shop-empty-clear" style="margin-top:16px;">Tyhjennä suodattimet</button>
+        </div>
+
+        <div class="load-more">
+          <span id="shop-load-more-text" style="font-size:0.85rem;color:var(--color-text-muted);"></span>
+          <button type="button" class="btn btn--secondary" id="shop-load-more">Lataa lisää</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
