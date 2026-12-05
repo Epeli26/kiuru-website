@@ -225,7 +225,7 @@ function renderLoginModal() {
 
 // ---------------------------------------------------------------- Reservation confirmation modal
 /** Sends one reservation to the store's inbox through Web3Forms. Throws on failure. */
-async function sendReservationEmail(contact, lines, subtotal, botcheck) {
+async function sendReservationEmail(contact, lines, subtotal, botcheck, note = "") {
   const productRows = lines.map((line) => {
     const details = [METAL_LABELS[line.metal] || line.metal];
     if (line.variant) details.push(line.variant);
@@ -237,6 +237,7 @@ async function sendReservationEmail(contact, lines, subtotal, botcheck) {
     `Sähköposti: ${contact.email}`,
     `Puhelin: ${contact.phone}`,
     "",
+    ...(note ? ["Asiakkaan viesti:", note, ""] : []),
     "Varatut tuotteet:",
     ...productRows,
     "",
@@ -295,6 +296,10 @@ function renderReservationConfirmationModal() {
             <span class="field__error">Tarkista puhelinnumero (esim. 040 123 4567).</span>
           </div>
           <div class="field">
+            <label for="reservation-note">Viesti (valinnainen)</label>
+            <textarea id="reservation-note" name="note" rows="3" maxlength="1000" placeholder="Esim. toivottu noutoaika tai kysymys tuotteesta"></textarea>
+          </div>
+          <div class="field">
             <label class="checkbox-field"><input type="checkbox" id="reservation-terms" name="terms" required/> <span>Ymmärrän, että varaus ei sido minua ostamaan tuotetta. Voin perua varauksen milloin tahansa veloituksetta. (<a href="varausehdot.html" target="_blank">Varausehdot</a>) *</span></label>
             <span class="field__error">Hyväksy tämä ennen varauksen lähettämistä.</span>
           </div>
@@ -351,6 +356,7 @@ function renderReservationConfirmationModal() {
     const saved = readStorage(CONTACT_KEY, null);
     if (saved) CONTACT_FIELDS.forEach((key) => (fields[key].value = saved[key] || ""));
     fields.terms.checked = false;
+    form.elements.note.value = "";
     Object.keys(fields).forEach((key) => fields[key].closest(".field").classList.remove("field--error"));
     form.querySelector("[data-send-error]").hidden = true;
     formStep.hidden = false;
@@ -382,7 +388,7 @@ function renderReservationConfirmationModal() {
       submitBtn.disabled = true;
       submitBtn.textContent = "Lähetetään…";
       try {
-        await sendReservationEmail(contact, getEnrichedReservations(), getSubtotal(), form.elements.botcheck.checked);
+        await sendReservationEmail(contact, getEnrichedReservations(), getSubtotal(), form.elements.botcheck.checked, form.elements.note.value.trim());
       } catch (err) {
         console.error("Reservation email failed:", err);
         errorEl.hidden = false;
