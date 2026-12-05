@@ -105,7 +105,7 @@ function renderCookieBanner() {
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-label", "Evästeasetukset");
   el.innerHTML = `
-    <p>Käytämme evästeitä parantaaksemme käyttökokemustasi ja analysoidaksemme sivuston käyttöä. Voit valita, mitkä evästeet hyväksyt.</p>
+    <p>Sivusto tallentaa selaimeesi vain toiminnan kannalta välttämättömiä tietoja, kuten varauslistasi ja suosikkisi. Emme käytä seuranta- tai mainosevästeitä. <a href="tietosuoja.html">Lue lisää</a></p>
     <div class="cookie-banner__actions">
       <button type="button" class="btn btn--primary" data-cookie="all">Hyväksy kaikki</button>
       <button type="button" class="btn btn--secondary" data-cookie="necessary">Vain välttämättömät</button>
