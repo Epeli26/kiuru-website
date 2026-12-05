@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sivukartta | Kiuru Home &amp; Jewelry</title>
+<meta name="description" content="Kiuru Home & Jewelryn sivukartta: kaikki sivut, tuotekategoriat ja tuotteet yhdellä sivulla."/>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/tokens.css"/>
+<link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/components.css"/>
+<link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body data-page="sivukartta">
+<main id="main-content">
+  <div class="container section legal-content">
+    <ul class="breadcrumb">
+      <li><a href="index.html">Etusivu</a></li>
+      <li aria-current="page">Sivukartta</li>
+    </ul>
+    <h1 style="margin:16px 0 24px;">Sivukartta</h1>
+
+    <div class="sitemap-grid">
+      <section>
+        <h2>Valikoima</h2>
+        <ul>
+          <li><a href="index.html">Etusivu</a></li>
+          <li><a href="korut.html">Korut</a></li>
+          <li><a href="kauppa.html">Kauppa – kaikki tuotteet</a></li>
+          <li><a href="kauppa.html?kategoria=joulu">Joulu</a></li>
+          <li><a href="kauppa.html?ale=true">Tarjoukset</a></li>
+          <li><a href="ostamme-kultaa.html">Ostamme kultaa</a></li>
+          <li><a href="korukoulu.html">Korukoulu</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Varaukset</h2>
+        <ul>
+          <li><a href="varaukset.html">Varaukseni</a></li>
+          <li><a href="suosikit.html">Suosikit</a></li>
+          <li><a href="varausehdot.html">Varausehdot</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Asiakaspalvelu</h2>
+        <ul>
+          <li><a href="yhteystiedot.html">Yhteystiedot</a></li>
+          <li><a href="myymala.html">Myymälä ja aukioloajat</a></li>
+          <li><a href="ukk.html">Usein kysytyt kysymykset</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Tietoa</h2>
+        <ul>
+          <li><a href="tietosuoja.html">Tietosuojaseloste</a></li>
+          <li><a href="tietosuoja.html#saavutettavuus">Saavutettavuusseloste</a></li>
+          <li><a href="sivukartta.html" aria-current="page">Sivukartta</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <h2>Tuotteet</h2>
+    <div class="sitemap-grid" id="sitemap-products">
+      <p>Ladataan tuotteita…</p>
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script type="module" src="js/main.js"></script>
+<script type="module">
+  import { products } from "./data/products.js";
+  import { CATEGORY_LABELS } from "./js/utils.js";
+
+  const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const root = document.getElementById("sitemap-products");
+  root.innerHTML = Object.entries(CATEGORY_LABELS)
+    .map(([key, label]) => {
+      const items = products.filter((p) => p.category === key).sort((a, b) => a.name.localeCompare(b.name, "fi"));
+      if (!items.length) return "";
+      return `
+      <section>
+        <h3><a href="kauppa.html?kategoria=${key}">${escape(label)}</a> <span class="sitemap-count">(${items.length})</span></h3>
+        <ul>${items.map((p) => `<li><a href="tuote.html?id=${encodeURIComponent(p.id)}">${escape(p.name)}</a></li>`).join("")}</ul>
+      </section>`;
+    })
+    .join("");
+</script>
+</body>
+</html>

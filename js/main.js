@@ -83,7 +83,7 @@ function footerMarkup() {
           <a href="varausehdot.html">Varausehdot</a>
           <a href="tietosuoja.html">Tietosuoja</a>
           <button type="button" id="footer-cookie-settings" style="text-decoration:underline;">Evästeasetukset</button>
-          <a href="index.html">Sivukartta</a>
+          <a href="sivukartta.html">Sivukartta</a>
           <span>© 2026 Kiuru Home &amp; Jewelry · Y-tunnus 3642130-9</span>
         </div>
       </div>

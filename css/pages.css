@@ -673,3 +673,32 @@
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ---------------------------------------------------------------- Sitemap */
+.sitemap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.sitemap-grid h2,
+.sitemap-grid h3 {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  font-size: 1.25rem;
+}
+
+.sitemap-grid li {
+  margin-bottom: var(--space-2);
+}
+
+.sitemap-grid a:hover {
+  color: var(--color-gold);
+}
+
+.sitemap-count {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+  font-family: var(--font-body, inherit);
+}

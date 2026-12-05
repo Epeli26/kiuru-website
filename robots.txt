@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://epeli26.github.io/kiuru-website/sitemap.xml
