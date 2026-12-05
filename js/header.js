@@ -61,20 +61,11 @@ function megaMenuMarkup() {
     <button class="main-nav__link" aria-expanded="false" aria-haspopup="true">Kihla &amp; häät ${icons.chevronDown}</button>
     <div class="mega-menu" role="menu">
       <div class="mega-menu__col">
-        <h3>Sormusmallit</h3>
-        <div class="ring-icon-grid">
-          <a href="kauppa.html?kategoria=sormukset&amp;malli=solitaire"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="16" r="5"/><path d="M12 11L9 3h6z"/></svg><span>Solitaire</span></a>
-          <a href="kauppa.html?kategoria=sormukset&amp;malli=halo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="16" r="5"/><circle cx="12" cy="7" r="3.4"/></svg><span>Halo</span></a>
-          <a href="kauppa.html?kategoria=sormukset&amp;malli=kolmen-kiven"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="16" r="5"/><path d="M8 5l4 3 4-3"/></svg><span>Kolmen kiven</span></a>
-          <a href="kauppa.html?kategoria=sormukset&amp;malli=sileae-vihkisormus"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="13" r="7"/></svg><span>Sileä vihkisormus</span></a>
-          <a href="kauppa.html?kategoria=sormukset&amp;malli=timanttirivi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="16" r="5"/><path d="M7 5h10"/></svg><span>Timanttirivi</span></a>
-        </div>
-      </div>
-      <div class="mega-menu__col">
-        <h3>Kenelle</h3>
+        <h3>Sormukset</h3>
         <ul>
-          <li><a href="kauppa.html?kategoria=sormukset&amp;osasto=hanelle">Hänelle</a></li>
-          <li><a href="kauppa.html?kategoria=sormukset&amp;osasto=hanelle2">Hänelle</a></li>
+          <li><a href="kauppa.html?kategoria=sormukset">Kihlasormukset</a></li>
+          <li><a href="kauppa.html?kategoria=sormukset">Vihkisormukset</a></li>
+          <li><a href="kauppa.html?tilaisuus=haat">Häälahjat</a></li>
         </ul>
         <a class="text-link" href="korut.html#haat">Näytä kaikki <span class="text-link__arrow">${icons.arrowRight}</span></a>
       </div>
@@ -145,10 +136,9 @@ function mobileNavMarkup() {
     {
       title: "Kihla & häät",
       links: [
-        ["Solitaire", "kauppa.html?malli=solitaire"],
-        ["Halo", "kauppa.html?malli=halo"],
-        ["Kolmen kiven", "kauppa.html?malli=kolmen-kiven"],
-        ["Sileä vihkisormus", "kauppa.html?malli=sileae-vihkisormus"],
+        ["Kihlasormukset", "kauppa.html?kategoria=sormukset"],
+        ["Vihkisormukset", "kauppa.html?kategoria=sormukset"],
+        ["Häälahjat", "kauppa.html?tilaisuus=haat"],
       ],
     },
     {

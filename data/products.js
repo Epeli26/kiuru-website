@@ -74,7 +74,6 @@ export const products = [
   //   id: "tuote-id-pienin-kirjaimin",
   //   name: "Tuotteen nimi",
   //   category: "sormukset", // sormukset | korvakorut | kaulakorut | rannekorut | kellot | hopea | koti-ja-lahjat | miesten-korut
-  //   ringStyle: "solitaire", // vain sormuksille: solitaire | halo | kolmen-kiven | sileae-vihkisormus | timanttirivi
   //   metals: ["hopea-925"], // keltakulta | valkokulta | ruusukulta | hopea-925 | kullattu-hopea | teras | messinki
   //   gemstone: null, // timantti | safiiri | smaragdi | rubiini | ametisti | akvamariini | topaasi | helmi | null
   //   price: 99.0,
