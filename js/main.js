@@ -49,7 +49,6 @@ function footerMarkup() {
           <ul>
             <li><a href="meista.html">Meistä</a></li>
             <li><a href="myymala.html">Myymälä</a></li>
-            <li><a href="yhteystiedot.html">Ura</a></li>
             <li><a href="meista.html#vastuullisuus">Vastuullisuus</a></li>
           </ul>
         </div>
