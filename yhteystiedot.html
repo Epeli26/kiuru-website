@@ -65,8 +65,11 @@
             <textarea id="contact-message" name="message" rows="5" required></textarea>
             <p class="field__error">Kirjoita viestisi ennen lähettämistä.</p>
           </div>
-          <button type="submit" class="btn btn--primary">Lähetä viesti</button>
+          <input type="checkbox" name="botcheck" id="contact-botcheck" tabindex="-1" autocomplete="off" style="display:none;"/>
+          <button type="submit" class="btn btn--primary" id="contact-submit">Lähetä viesti</button>
+          <p style="font-size:0.8rem;color:var(--color-text-muted);margin-top:12px;">Käsittelemme tietojasi <a href="tietosuoja.html">tietosuojaselosteen</a> mukaisesti.</p>
           <p id="contact-success" role="status" style="display:none;color:var(--color-success);margin-top:16px;">Kiitos viestistäsi! Vastaamme sinulle mahdollisimman pian.</p>
+          <p id="contact-error" role="alert" style="display:none;color:var(--color-error, #b42318);margin-top:16px;">Viestin lähetys epäonnistui. Yritä hetken kuluttua uudelleen tai soita meille.</p>
         </form>
       </div>
       <div>
@@ -83,37 +86,66 @@
 </main>
 <div id="footer-placeholder"></div>
 <script type="module">
+  import { RESERVATION_EMAIL } from "./js/config.js";
+
   const form = document.getElementById("contact-form");
   const success = document.getElementById("contact-success");
+  const error = document.getElementById("contact-error");
+  const submit = document.getElementById("contact-submit");
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    let valid = true;
+    success.style.display = "none";
+    error.style.display = "none";
     form.querySelectorAll(".field").forEach((field) => field.classList.remove("field--error"));
 
     const nameInput = document.getElementById("contact-name");
     const emailInput = document.getElementById("contact-email");
+    const subjectInput = document.getElementById("contact-subject");
     const messageInput = document.getElementById("contact-message");
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!nameInput.value.trim()) {
-      nameInput.closest(".field").classList.add("field--error");
-      valid = false;
-    }
-    if (!emailPattern.test(emailInput.value.trim())) {
-      emailInput.closest(".field").classList.add("field--error");
-      valid = false;
-    }
-    if (!messageInput.value.trim()) {
-      messageInput.closest(".field").classList.add("field--error");
-      valid = false;
+    const invalid = [
+      [nameInput, !nameInput.value.trim()],
+      [emailInput, !emailPattern.test(emailInput.value.trim())],
+      [messageInput, !messageInput.value.trim()],
+    ].filter(([, bad]) => bad).map(([input]) => input);
+    invalid.forEach((input) => input.closest(".field").classList.add("field--error"));
+    if (invalid.length) {
+      invalid[0].focus();
+      return;
     }
 
-    if (valid) {
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    submit.disabled = true;
+    submit.textContent = "Lähetetään…";
+    try {
+      const response = await fetch(RESERVATION_EMAIL.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: RESERVATION_EMAIL.accessKey,
+          subject: `Yhteydenotto (${subjectInput.value}): ${name}`,
+          from_name: "Kiuru verkkosivut",
+          replyto: email,
+          botcheck: document.getElementById("contact-botcheck").checked,
+          name,
+          email,
+          aihe: subjectInput.value,
+          message: messageInput.value.trim(),
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false) throw new Error(result.message || response.status);
       success.style.display = "block";
       form.reset();
-    } else {
-      success.style.display = "none";
+    } catch (err) {
+      console.error("Yhteydenoton lähetys epäonnistui:", err);
+      error.style.display = "block";
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Lähetä viesti";
     }
   });
 </script>
