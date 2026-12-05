@@ -602,6 +602,21 @@
   border-radius: var(--radius-card);
 }
 
+/* ---------------------------------------------------------------- Stock notice */
+.stock-notice {
+  background: var(--color-gold-light);
+  border-left: 4px solid var(--color-gold);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-card);
+  margin-bottom: var(--space-6);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+
+.stock-notice a {
+  text-decoration: underline;
+}
+
 /* ---------------------------------------------------------------- Legal pages */
 .legal-notice {
   background: var(--color-gold-light);

@@ -47,6 +47,9 @@
       <aside id="shop-filters" aria-label="Suodattimet"></aside>
 
       <div>
+        <div class="stock-notice" role="note">
+          <strong>Verkkovalikoimamme täydentyy.</strong> Kaikki myymälämme tuotteet eivät ole vielä verkkosivuilla. Jos et löydä etsimääsi, <a href="tel:+358456462676">soita meille</a> tai <a href="myymala.html">tule käymään myymälässä</a>.
+        </div>
         <div class="shop-toolbar">
           <div>
             <span id="shop-result-count" style="font-weight:600;"></span>
@@ -72,7 +75,8 @@
         <div class="product-grid" id="shop-grid" data-columns="3"></div>
 
         <div class="shop-empty" id="shop-empty" hidden>
-          <p>Hakuehtoja vastaavia tuotteita ei löytynyt.</p>
+          <p>Hakuehtoja vastaavia tuotteita ei löytynyt verkkosivuilta.</p>
+          <p style="color:var(--color-text-muted);margin-top:8px;">Kaikki tuotteet eivät ole vielä verkossa – kysy meiltä, voimme löytää etsimäsi myymälästä.</p>
           <button type="button" class="btn btn--secondary" id="shop-empty-clear" style="margin-top:16px;">Tyhjennä suodattimet</button>
         </div>
 
