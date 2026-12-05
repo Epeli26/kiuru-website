@@ -95,68 +95,6 @@ export const products = [
   //   dateAdded: "2026-11-23",
   // },
 
-  {
-    id: "tissot-prx-vihrea",
-    name: "Tissot PRX, vihreä kellotaulu",
-    category: "kellot",
-    metals: ["teras"],
-    gemstone: null,
-    price: 0, // TODO: lisää oikea hinta
-    oldPrice: null,
-    badges: ["uutuus"],
-    occasions: ["valmistujaiset", "vuosipaiva", "joulu"],
-    inStock: true,
-    pickupAvailable: true,
-    engravable: false,
-    variants: null,
-    rating: null,
-    reviewCount: 0,
-    images: { teras: ["assets/images/tuotteet/Kello-1.png"] },
-    shortDescription: "Ajaton sveitsiläinen kello vihreällä aurinkosädekellotaululla ja integroidulla teräsrannekkeella.",
-    description:
-      "Tissot PRX yhdistää 1970-luvun muotokielen nykyaikaiseen laatuun. Vihreä aurinkosädekuvioinen kellotaulu, päivyri klo 3:n kohdalla ja ruostumattomasta teräksestä valmistettu integroitu ranneke tekevät siitä tyylikkään kumppanin arkeen ja juhlaan.",
-    care: "Pyyhi kello pehmeällä, kuivalla liinalla. Suolaisessa tai kloorivedessä käytön jälkeen huuhtele makealla vedellä. Vesitiiviys 10 bar.",
-    specs: {
-      Merkki: "Tissot",
-      Malli: "PRX",
-      Materiaali: "Ruostumaton teräs",
-      Kellotaulu: "Vihreä, päivyri",
-      Lasi: "Safiirilasi",
-      Vesitiiviys: "10 bar (100 m)",
-      Valmistusmaa: "Sveitsi",
-    },
-    dateAdded: "2026-11-23",
-  },
-
-  {
-    id: "hai-riipus-kaulakoru",
-    name: "Hai-riipus kaulakoru",
-    category: "kaulakorut",
-    metals: ["kullattu-hopea"], // TODO: tarkista materiaali (keltakulta / kullattu hopea / messinki)
-    gemstone: null,
-    price: 0, // TODO: lisää oikea hinta
-    oldPrice: null,
-    badges: ["uutuus"],
-    occasions: ["ristiaiset", "joulu"],
-    inStock: true,
-    pickupAvailable: true,
-    engravable: false,
-    variants: null,
-    rating: null,
-    reviewCount: 0,
-    images: { "kullattu-hopea": ["assets/images/tuotteet/Koru-1.png"] },
-    shortDescription: "Leikkisä, kivin koristeltu hai-riipus kullanvärisessä ketjussa.",
-    description:
-      "Hymyilevä hai-riipus on koristeltu kauttaaltaan kirkkailla kivillä, ja sen silmät on korostettu mustilla kivillä. Riipus roikkuu kullanvärisessä ankkuriketjussa, jossa on hummerilukko. Hauska ja persoonallinen lahja.",
-    care: "Säilytä koru erillään muista koruista, jotta kivet eivät naarmuunnu. Vältä hajusteita, kloorivettä ja kosteutta. Puhdista pehmeällä liinalla.",
-    specs: {
-      Materiaali: "Kullattu hopea", // TODO: tarkista
-      Kivet: "Kirkkaat ja mustat kivet", // TODO: tarkista kivityyppi
-      Ketju: "Ankkuriketju, hummerilukko",
-    },
-    dateAdded: "2026-11-23",
-  },
-
   // ----------------------------------------------------------------------
   // Hopeakaulakorut (tuotekuva 1–6). Materiaali oletettu hopeaksi 925 ja
   // merkki Lumoavaksi kuvien esittelytelineen perusteella — TODO: tarkista.
